@@ -1,6 +1,7 @@
-import { showHubDialog, handleRegisterToArchive, setShowingHub } from '../ui.js';
+import { showHubDialog, handleRegisterToArchive, setShowingHub, showConfirmDialog } from '../ui.js';
 import { loadCardToMain } from './card.js';
 import { getTypeIcon, getTypeColor } from '../utils.js';
+import { sendToCosmicHub } from '../palace.js';
 
 export function createMiniCard(cardData, isHubView = false) {
   const miniCard = document.createElement('div');

@@ -532,3 +532,71 @@ export async function showPalaceDialog(cardData) {
     throw error;
   }
 }
+
+export async function showHubDialog(cardData) {
+  const dialog = document.createElement('div');
+  dialog.className = 'confirm-dialog palace-dialog';
+  dialog.innerHTML = `
+    <h3>Send to Cosmic Hub</h3>
+    <p>Would you like to add ${cardData.name} to the Cosmic Hub?</p>
+    <div class="confirm-dialog-buttons">
+      <button class="cancel">Cancel</button>
+      <button class="confirm">
+        Send to Hub
+        <span class="loading-spinner hidden"></span>
+      </button>
+    </div>
+  `;
+
+  document.body.appendChild(dialog);
+
+  try {
+    const result = await new Promise((resolve) => {
+      const cancelBtn = dialog.querySelector('.cancel');
+      const confirmBtn = dialog.querySelector('.confirm');
+      const spinner = dialog.querySelector('.loading-spinner');
+
+      cancelBtn.addEventListener('click', () => {
+        dialog.remove();
+        resolve(false);
+      });
+
+      confirmBtn.addEventListener('click', async () => {
+        // Show loading state
+        confirmBtn.disabled = true;
+        spinner.classList.remove('hidden');
+
+        try {
+          await sendToCosmicHub(cardData);
+          dialog.remove();
+          showToast(`${cardData.name} was successfully added to Cosmic Hub!`);
+          resolve(true);
+        } catch (error) {
+          console.error('Failed to send to Cosmic Hub:', error);
+          showToast('Failed to send to Cosmic Hub', true);
+          // Re-enable button and hide spinner on error
+          confirmBtn.disabled = false;
+          spinner.classList.add('hidden');
+        }
+      });
+    });
+
+    return result;
+  } catch (error) {
+    dialog.remove();
+    throw error;
+  }
+}
+
+export { 
+  setShowingHub,
+  isShowingHub,
+  setShowingPalace,
+  isShowingPalace,
+  showPalaceDialog,
+  showConfirmDialog,
+  createCollectionViewer,
+  handleRegisterToFlex,
+  handleRegisterToArchive,
+  showImportDialog
+};
