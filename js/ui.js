@@ -5,6 +5,12 @@ import { loadCardToMain } from './components/card.js';
 import { sendToPoGePalace } from './palace.js';
 import { displayFilteredCards, showCollection } from './collection.js';
 
+export let showingHub = false;
+export const isShowingHub = () => showingHub;
+export const setShowingHub = (value) => {
+  showingHub = value;
+};
+
 let showingPalace = false;
 export const isShowingPalace = () => showingPalace;
 export const setShowingPalace = (value) => {

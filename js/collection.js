@@ -18,7 +18,7 @@ export function displayFilteredCards(cards, selectedTypes, filterMode, isHubView
   } else if (filterMode === 'and') {
     filteredCards = cards.filter(card => 
       selectedTypes.every(type => 
-        (card.phenomenonType || card.type) 
+        (isHubView ? card.phenomenonType : card.type)
         .split('/')
         .map(t => t.trim())
         .includes(type)
@@ -27,7 +27,7 @@ export function displayFilteredCards(cards, selectedTypes, filterMode, isHubView
   } else {
     filteredCards = cards.filter(card => 
       selectedTypes.some(type => 
-        (card.phenomenonType || card.type) 
+        (isHubView ? card.phenomenonType : card.type)
         .split('/')
         .map(t => t.trim())
         .includes(type)
@@ -45,19 +45,8 @@ export function displayFilteredCards(cards, selectedTypes, filterMode, isHubView
   }
   
   filteredCards.forEach(card => {
-    if (isHubView) {
-      const hubCardData = {
-        ...card,
-        type: card.phenomenonType,
-        id: card.id,
-        imageUrl: card.backupImageUrl || card.imageUrl
-      };
-      const miniCard = createMiniCard(hubCardData, isHubView);
-      grid.appendChild(miniCard);
-    } else {
-      const miniCard = createMiniCard(card, isHubView);
-      grid.appendChild(miniCard);
-    }
+    const miniCard = createMiniCard(card, isHubView);
+    grid.appendChild(miniCard);
   });
 }
 

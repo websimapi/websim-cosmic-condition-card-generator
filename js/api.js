@@ -7,12 +7,9 @@ export async function getPokemonDescription() {
         'Accept': 'application/json',
       },
       body: JSON.stringify({
-        prompt: `Generate a creative description for a space-themed cosmic condition or phenomenon. The name should be original and meaningful, derived from astronomical, physical, or cosmic terminology. For example:
-        - "Chronovex" (a temporal space vortex)
-        - "Stellaris Flux" (a stellar energy wave)
-        - "Graviton Cascade" (a gravitational anomaly)
-        
-        Be imaginative and scientifically inspired - create unique cosmic phenomena. Include its type (Space, Galactic, Stellar, Gravitational, Orbital, Atmospheric, Planetary, Astral, Cosmic, Temporal, Void, Quantum, Nebula, Solar, Lunar, Meteor, Interstellar, Dimensional, Wormhole, or Constellation), scale, intensity, and a brief poetic description of its appearance and effects. The description should capture the wonder and majesty of cosmic events.
+        prompt: `Generate a creative description for a cosmic condition or phenomenon. The name should be original and meaningful, derived from astronomical, physical, or cosmic terminology. Focus on space-themed elements like: Space, Expanse, Galactic, Interstellar, Gravitational, Orbital, Atmospheric, Planetary, Stellar, Astral, Cosmic, Temporal, Void, Quantum, Nebula, Solar, Lunar, Meteor, Dimensional, Wormhole, or Constellation.
+
+        Include its type (from the list above), scale, intensity, and a brief poetic description of its appearance and effects. The description should capture the wonder and majesty of cosmic events.
 
         interface Response {
           name: string;
