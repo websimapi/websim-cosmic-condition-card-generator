@@ -394,6 +394,16 @@ export async function handleRegisterToFlex(palaceCardData) {
   }
 }
 
+export async function handleRegisterToArchive(palaceCardData) {
+  try {
+    return await handleRegisterToFlex(palaceCardData);
+  } catch (error) {
+    console.error('Error registering to archive:', error);
+    showToast('Failed to register to archive', true);
+    throw error;
+  }
+}
+
 export async function showImportDialog(totalCards) {
   return new Promise((resolve) => {
     const dialog = document.createElement('div');
